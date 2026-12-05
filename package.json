@@ -1,0 +1,1 @@
+{"name":"con-calma-famiglia","version":"3.0.0","private":true,"type":"module","scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","keys":"node genera-chiavi.mjs","test":"node --test test.mjs"},"devDependencies":{"wrangler":"^4.0.0"}}

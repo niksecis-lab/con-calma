@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS families (id TEXT PRIMARY KEY, title TEXT NOT NULL, invite_hash TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS members (id TEXT PRIMARY KEY, family_id TEXT NOT NULL, name TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE, admin INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS members_family ON members(family_id);
+CREATE TABLE IF NOT EXISTS decisions (id TEXT PRIMARY KEY, family_id TEXT NOT NULL, data TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0, next_at INTEGER);
+CREATE INDEX IF NOT EXISTS decisions_family ON decisions(family_id);
+CREATE INDEX IF NOT EXISTS decisions_due ON decisions(next_at);
+CREATE TABLE IF NOT EXISTS devices (id TEXT PRIMARY KEY, token_hash TEXT UNIQUE NOT NULL, endpoint TEXT UNIQUE NOT NULL, subscription TEXT NOT NULL, family_id TEXT);
+CREATE INDEX IF NOT EXISTS devices_family ON devices(family_id);
+CREATE TABLE IF NOT EXISTS reminders (device_id TEXT NOT NULL, id TEXT NOT NULL, start INTEGER NOT NULL, next_at INTEGER NOT NULL, PRIMARY KEY(device_id,id));
+CREATE INDEX IF NOT EXISTS reminders_due ON reminders(next_at);
